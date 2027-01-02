@@ -1,13 +1,9 @@
-name: Reset demo
+name: Reset demo (manual)
 
-# Todas las noches vuelve a cargar los datos demo en la base del preview (nunca en la de
-# producción). Si alguien entró con el usuario demo y borró cosas o le cambió la clave,
-# a la mañana siguiente está todo como nuevo. También se puede correr a mano.
+# El reset vuelve a cargar los datos demo de la base del preview, nunca producción.
+# Ejecutalo desde Actions > Reset demo (manual) > Run workflow cuando quieras.
 on:
-  schedule:
-    - cron: "0 6 * * *" # 03:00 de Montevideo
   workflow_dispatch:
-
 concurrency:
   group: demo-reset
   cancel-in-progress: false
